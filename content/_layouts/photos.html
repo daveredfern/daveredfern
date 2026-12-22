@@ -20,8 +20,7 @@
   <!-- Title -->
   <title>{{ page_title }} - {{ site.title }}</title>
 
-  {% comment %} Preconnect for assets {% endcomment %}
-  <link rel="preconnect" href="https://daveredfern.com" crossorigin>
+  {% comment %} Load the font early {% endcomment %}
   <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Favicon -->
@@ -87,8 +86,8 @@
 
   <div class="photos" id="photos">
     {% for photo in site.data.photos %}
-      <div class="photo" tabindex="-1" style="background-image: url(//res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_20,e_blur:800/photos/{{ photo.url }})">
-        <img data-src="//res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_1000/photos/{{ photo.url }}" alt="{{ photo.name }}" title="{{ photo.name }}"  class="lazyload">
+      <div class="photo">
+        <img src="https://res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_1000/photos/{{ photo.url }}" alt="{{ photo.name }}" title="{{ photo.name }}" loading="lazy">
       </div>
     {% endfor %}
   </div>
@@ -101,9 +100,6 @@
 
 
   <!-- Instant pages -->
-  <script defer>
-    {% include lazysizes.js %}
-  </script>
   <script>
     /* ServiceWorker is a progressive technology. Ignore unsupported browsers */
     if(

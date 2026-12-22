@@ -24,8 +24,7 @@ layout: compress
   {% comment %} Title {% endcomment %}
   <title>{{ page_title }} - {{ site.title }}</title>
 
-  {% comment %} Preconnect for assets {% endcomment %}
-  <link rel="preconnect" href="https://daveredfern.com" crossorigin>
+  {% comment %} Load the font early {% endcomment %}
   <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 
   {% comment %} Favicon {% endcomment %}

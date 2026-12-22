@@ -34,6 +34,15 @@
   [headers.values]
     Cache-Control = "public, max-age=2628000"
 [[headers]]
+  for = "*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2628000"
+# Browsers keep fonts for a year, so give a changed font a new file name.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
   for = "manifest.json"
   [headers.values]
     Cache-Control = "public, max-age=604800"

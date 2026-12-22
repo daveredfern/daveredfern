@@ -7,10 +7,6 @@
 	align-items: center;
 	justify-content: center;
 	padding: 2vw;
-	background-repeat: no-repeat;
-	background-position: center center;
-	background-size: cover;
-	outline: 0;
 }
 
 .photo img {
