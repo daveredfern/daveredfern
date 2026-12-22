@@ -1,13 +1,19 @@
 ---
-title: "<span class=wave>👋</span> Hi, I’m Dave.<br />I design and develop user&#8209;centered experiences that deliver measurable returns."
+title: "Hi, I’m Dave.<br />I help create user&#8209;centered experiences that deliver measurable returns."
 seo_title: "User-centered experiences that deliver measurable returns"
 hide_meta: true
 hide_references: true
 ---
 
-<p class="lead">I'm Chief Technology Officer (CTO) of <a href="https://conversion-rate-experts.com/">Conversion Rate Experts</a>. I’ve got a degree in Computer Science and over a decade's worth of experience designing, developing, and optimizing e-commerce websites for leading B2B and B2C businesses.</p>
+<p class="lead">I’m Chief Technology Officer (CTO) of <a href="https://conversion-rate-experts.com/">Conversion Rate Experts</a>, the world’s leading conversion rate optimization (CRO) and generative engine optimization (GEO) agency.</p>
 
-During this time I’ve worked on nearly all aspects of creating a successful website including wireframing, user experience, user interface design, and performance driven front-end development.
+I’ve got a degree in Computer Science and over a decade’s worth of experience designing, developing, and optimizing e-commerce websites for leading B2B and B2C businesses. During this time I’ve worked on nearly all aspects of creating a successful website including wireframing, user experience, user interface design, and performance driven front-end development.
+
+## Getting chosen by AI
+
+People now ask AI what to buy and who to hire. GEO helps businesses become the answer.
+
+I helped develop [Enhanced GEO](https://conversion-rate-experts.com/enhanced-geo/), a new service from Conversion Rate Experts. It starts with what real customers ask AI, and it measures success in sales, not mentions.
 
 ## What others say about me
 

@@ -3,14 +3,29 @@ title: "Italian tomato sauce"
 excerpt: "Once you know this, you’ll have dozens of recipes under your belt."
 tags: [Vegan, Recipe, Food]
 date: "2019-03-03"
+steps:
+  Blend, if you want it smooth:
+    - Cook with the lid off to the right consistency:
+        - Cook on low for 10 minutes, lid on:
+            - Bring to the boil on a medium heat:
+                - 1 can of chopped tomatoes
+                - 1 tsp oregano
+                - 1 tsp basil
+                - 3 garlic cloves, crushed
+                - 1/2 tsp sugar
+                - Lots of salt and pepper
 ---
+
+## At a glance
+
+{{ page.steps | recipe }}
 
 ## Ingredients
 
 Makes enough for two medium sized pizzas or pasta for two people.  
 
 - 1 can of chopped tomatoes
-- 1 tsp organo
+- 1 tsp oregano
 - 1 tsp basil
 - 3 crushed garlic cloves
 - 1/2 teaspoon sugar

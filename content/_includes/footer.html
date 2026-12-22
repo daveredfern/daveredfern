@@ -1,12 +1,7 @@
-<hr />
-
-<footer class="spacing container">
+<footer>
   <nav>
-    <ul class="inline-list micro">
-      {% for item in site.data.nav.footer %}
-        <li><a href="{{ item.link }}" {% if page.url == item.link %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
-      {% endfor %}
-    </ul>
+    {% for item in site.data.nav.footer %}<a href="{{ item.link }}"{% if page.url == item.link %} aria-current="page"{% endif %}>{{ item.name }}</a>
+    {% endfor %}
   </nav>
-  <p class="micro">This website collects <i>almost</i> no data. <a href="/privacy/">Privacy notice</a>.</p>
+  <p>This website collects <em>almost</em> no data. <a href="/privacy/">Privacy notice</a>.</p>
 </footer>
