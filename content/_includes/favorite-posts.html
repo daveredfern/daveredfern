@@ -1,7 +1,4 @@
 <h2 id="my-favorite-articles">My favorite articles</h2>
-
-<ul>
-    {% for post in site.tags.Favorite %}
-        {% include blog-article.html %}
-    {% endfor %}
+<ul class="posts">
+  {% for post in site.tags.Favorite %}{% include blog-article.html %}{% endfor %}
 </ul>

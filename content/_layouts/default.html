@@ -26,7 +26,7 @@ layout: compress
 
   {% comment %} Preconnect for assets {% endcomment %}
   <link rel="preconnect" href="https://daveredfern.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 
   {% comment %} Favicon {% endcomment %}
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
@@ -36,7 +36,7 @@ layout: compress
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-status-bar" content="#000000">
 	<meta name="msapplication-TileColor" content="#000000">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#ffffff">
 
   {% comment %} Misc meta information {% endcomment %}
   <meta itemprop="description" name="description" content="{% if page.url == "/" %}{{ site.description | truncate: 150  }}{% else %}{{ page.content | markdownify | strip_html | truncate: 150 }}{% endif %}" />
@@ -67,7 +67,6 @@ layout: compress
 
   {% comment %} CSS {% endcomment %}
   <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
       {% include styles.css %}
   </style>
 
@@ -76,7 +75,7 @@ layout: compress
 
   {% include header.html %}
 
-  <div role="main" class="spacing container">
+  <main>
     {% if page.type == 'tag' %}
 
       <h1>Content in “{{ page.title }}”</h1>
@@ -85,7 +84,7 @@ layout: compress
 
       {% assign all_content = site.pages | concat: site.posts %}
       
-      <ul>
+      <ul class="posts">
         {% for post in all_content %}
           {% if post.tags contains page.title %}
             {% include blog-article.html %}
@@ -100,6 +99,8 @@ layout: compress
       {% if page.hide_meta != true %}
         {% include meta.html %}
       {% endif %}
+
+      
 
       {% if page.url == "/blog/" %}
         {% include tags.html %}
@@ -124,23 +125,11 @@ layout: compress
       {% endif %}
 
       {% if page.url == "/search/" %}
-        <form action="https://duckduckgo.com/" method="post" target="_blank" class="inline-form" novalidate>
-          <label>
-            <input type="search" name="q" placeholder="Enter a search term…" value="Enter search term here site:daveredfern.com" data-site="daveredfern.com">
-          </label>
-          <button type="submit" value="Search" name="subscribe" class="button">Search</button>
+        <form action="https://duckduckgo.com/">
+          <input type="hidden" name="sites" value="daveredfern.com">
+          <input type="search" name="q" aria-label="Search term" placeholder="Enter a search term…" required>
+          <button>Search</button>
         </form>
-        <script>
-          var searchForm = document.querySelector('form[action="https://duckduckgo.com/"]');
-          var searchField = searchForm.querySelector('[name="q"]');
-          searchField.value = '';
-          searchForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            var url = `${searchForm.action}?q=${encodeURI(searchField.value)}+site:${encodeURI(searchField.getAttribute('data-site'))}`;
-            window.open(url, '_blank');
-            win.focus();
-          });
-        </script>
         
         <p>If you’d like to add DuckDuckGo search to your website, I’ve <a href="https://codepen.io/daveredfern/pen/OJMoEOb">created a CodePen</a> you can copy.</p>
       {% endif %}
@@ -151,11 +140,11 @@ layout: compress
       {% include references.html %}
     {% endif %}
 
-  </div>
+    {% if page.hide_about != true %}
+      {% include about.html %}
+    {% endif %}
 
-  {% if page.hide_about != true %}
-    {% include about.html %}
-  {% endif %}
+  </main>
 
   {% include footer.html %}
 

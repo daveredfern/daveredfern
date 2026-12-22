@@ -3,11 +3,13 @@ title: "About"
 tags: [Personal]
 ---
 
-<p class="lead">I’m Chief Technology Officer (CTO) at <a href="https://conversion-rate-experts.com/">Conversion Rate Experts</a>. I work with some of the world’s most sophisticated companies, helping to design and develop user‑centered experiences that deliver measurable returns.</p>
+<p class="lead">I’m Chief Technology Officer (CTO) at <a href="https://conversion-rate-experts.com/">Conversion Rate Experts</a>, the world’s leading conversion rate optimization (CRO) and generative engine optimization (GEO) agency. I work with some of the world’s most sophisticated companies, helping to create user‑centered experiences that deliver measurable returns.</p>
 
 I’ve got a degree in Computer Science and over a decade’s worth of experience designing and developing e-commerce websites for leading B2B and B2C businesses.
 
 During this time I’ve worked on nearly all aspects of creating a successful website including wireframing, user experience, user interface design, and performance driven front-end development.
+
+Most recently, I helped develop [Enhanced GEO](https://conversion-rate-experts.com/enhanced-geo/), a new service that gets businesses chosen by AI, not just mentioned.
 
 ![A photo of Dave Redfern](/assets/images/archive/2016/08/IMG_0172-1024x686.jpg)
 

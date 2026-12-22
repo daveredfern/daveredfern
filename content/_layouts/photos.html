@@ -22,7 +22,7 @@
 
   {% comment %} Preconnect for assets {% endcomment %}
   <link rel="preconnect" href="https://daveredfern.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
@@ -32,7 +32,7 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-status-bar" content="#000000">
 	<meta name="msapplication-TileColor" content="#000000">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#ffffff">
 
   <!-- Misc meta information -->
   <meta itemprop="description" name="description" content="{% if page.url == "/" %}{{ site.description | truncate: 150  }}{% else %}{{ page.content | strip_html | truncate: 150 }}{% endif %}" />
@@ -63,7 +63,6 @@
 
   <!-- CSS -->
   <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
       {% include styles.css %}
       {% include photos.css %}
   </style>
@@ -73,7 +72,7 @@
 
   {% include header.html %}
 
-  <div role="main" class="container">
+  <main>
 
     <h1>{{ page.title }}</h1>
 
@@ -84,9 +83,9 @@
     {% assign the_content = content | extlinks %}
     {{ the_content }}
 
-  </div>
+  </main>
 
-  <div class="photos spacing" id="photos">
+  <div class="photos" id="photos">
     {% for photo in site.data.photos %}
       <div class="photo" tabindex="-1" style="background-image: url(//res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_20,e_blur:800/photos/{{ photo.url }})">
         <img data-src="//res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_1000/photos/{{ photo.url }}" alt="{{ photo.name }}" title="{{ photo.name }}"  class="lazyload">
@@ -94,22 +93,8 @@
     {% endfor %}
   </div>
 
-  <div class="container">
-      
-    {% if page.url == "/blog/" %}
-      {% include tags.html %}
-      {% include favorite-posts.html %}
-      {% include blog-listing.html %}
-    {% endif %}
-
-    {% if page.url == "/" or page.url == "/offline/" %}
-      {% include favorite-posts.html %}
-    {% endif %}
-
-  </div>
-
   {% if page.hide_about != true %}
-    {% include about.html %}
+    <aside>{% include about.html %}</aside>
   {% endif %}
 
   {% include footer.html %}

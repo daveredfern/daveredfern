@@ -8,7 +8,7 @@ I am currently focusing my efforts on:
 
 **Continuously improving this website** with the goals of making it lean, fast, and user-friendly. If you have any suggestions for improving it, [let me know](/contact/).
 
-**Working at Conversion Rate Expert** as head of design and development. CRE is the world’s leading agency for conversion rate optimization (CRO)—a term they coined in 2007.
+**Working at [Conversion Rate Experts](https://conversion-rate-experts.com/)** as Chief Technology Officer (CTO). CRE is the world’s leading agency for conversion rate optimization (CRO)—a term they coined in 2007—and generative engine optimization (GEO). I helped develop [Enhanced GEO](https://conversion-rate-experts.com/enhanced-geo/), our new service that gets businesses chosen by AI, not just mentioned.
 
 **Spending my money with the [right people](/supports/).** I’m making a conscious effort to spend my money with those who follow a good ethos and ethics.
 

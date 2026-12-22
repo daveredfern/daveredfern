@@ -2,11 +2,29 @@
 title: "Vegan chorizo sausage and tomato pasta"
 date: "2020-06-27"
 tags: [Vegan, Recipe, Food]
+steps:
+  Stir in, then serve:
+    - Stir together on the lowest heat:
+        - Cook, then drain, keeping a few tbsp of the water:
+            - 80g dried pasta
+        - Chop:
+            - Handful of fresh tomatoes
+            - Small handful of basil
+        - 1 tbsp tomato paste
+        - 1 tbsp extra virgin olive oil
+        - 1/2 tsp smoked paprika
+        - Salt and pepper
+    - Cook in the oven, then chop:
+        - 2 vegan chorizo sausages
 ---
 
 This sounds a strange combination but trust me. It’s quick to make (around 15 minutes), can be made in large batches, and a crowd pleaser for the whole family.
 
 The following recipe makes one portion but it’s really easy to multiply up.
+
+## At a glance
+
+{{ page.steps | recipe }}
 
 ## Ingredients
 

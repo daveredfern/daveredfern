@@ -31,7 +31,7 @@
     {% comment %} Display the title {% endcomment %}
     <h2>{{ referenced_content_size }} linked reference{% if referenced_content_size > 1 %}s{% endif %} to “{{ page.title }}”</h2>
     {% comment %} Display each referenced post {% endcomment %}
-    <ul>
+    <ul class="posts">
         {% for post in referenced_content %}
             {% include blog-article.html %}
         {% endfor %}
@@ -39,9 +39,9 @@
 {% endif %}
 
 {% if page.tags %}
-    <p> 
+    <p class="tags">
         {% for tag in page.tags %}
-            <a href="/tag/{{ tag | slugify }}" class="search-chip">{{ tag }}</a> 
+            <a href="/tag/{{ tag | slugify }}/">{{ tag }}</a> 
         {% endfor %}
     </p>
 {% endif %}
