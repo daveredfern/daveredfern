@@ -1,3 +1,8 @@
+# Set here so test builds and live builds run the same command.
+[build]
+  command = "bundle exec jekyll build && cp _redirects _site/_redirects"
+  publish = "_site"
+
 [[headers]]
   for = "/*"
   [headers.values]
