@@ -87,6 +87,7 @@
   <div class="photos" id="photos">
     {% for photo in site.data.photos %}
       <div class="photo">
+        <img class="backdrop" src="https://res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_20,e_blur:800/photos/{{ photo.url }}" alt="" loading="lazy">
         <img src="https://res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_1000/photos/{{ photo.url }}" alt="{{ photo.name }}" title="{{ photo.name }}" loading="lazy">
       </div>
     {% endfor %}
