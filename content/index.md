@@ -1,5 +1,5 @@
 ---
-title: "Hi, I’m Dave.<br />I help create user&#8209;centered experiences that deliver measurable returns."
+title: "<span>Hi, I’m Dave.</span><br />I help create user&#8209;centered experiences that deliver measurable returns."
 seo_title: "User-centered experiences that deliver measurable returns"
 hide_meta: true
 hide_references: true
