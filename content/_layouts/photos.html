@@ -31,7 +31,8 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-status-bar" content="#000000">
 	<meta name="msapplication-TileColor" content="#000000">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 
   <!-- Misc meta information -->
   <meta itemprop="description" name="description" content="{% if page.url == "/" %}{{ site.description | truncate: 150  }}{% else %}{{ page.content | strip_html | truncate: 150 }}{% endif %}" />
@@ -65,6 +66,8 @@
       {% include styles.css %}
       {% include photos.css %}
   </style>
+
+  <script>{% include transition.js %}</script>
 
 </head>
 <body>
@@ -100,7 +103,7 @@
   {% include footer.html %}
 
 
-  <!-- Instant pages -->
+  <!-- Offline support -->
   <script>
     /* ServiceWorker is a progressive technology. Ignore unsupported browsers */
     if(
@@ -110,7 +113,8 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="/assets/js/instantpage.js" type="module" defer></script>
+  <!-- Load the next page when a link is hovered -->
+  <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 
 </body>
 </html>

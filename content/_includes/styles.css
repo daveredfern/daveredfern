@@ -15,7 +15,14 @@
 	--gap: clamp(1.2rem, 5vw, 5rem);
 }
 
-@view-transition { navigation: auto }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }
+::view-transition-group(*) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2, 0, 0, 1) }
+::view-transition-old(root) { animation-duration: .15s }
+::view-transition-old(title), ::view-transition-new(title) { height: 100%; width: auto }
+::view-transition-old(title) { display: none }
+::view-transition-new(title) { animation-name: none }
+::view-transition-old(title):only-child { display: block }
+::view-transition-new(title):only-child { animation-name: -ua-view-transition-fade-in }
 
 * { box-sizing: border-box }
 
@@ -30,33 +37,38 @@ body { margin: 0; overflow-wrap: break-word }
 
 /* Layout: headings on the left, everything else on the right */
 header, main, aside, footer { padding: 1.4rem var(--gap) }
-main > * { max-width: 34em }
+main > *, section > div > * { max-width: 34em }
+section { max-width: none; border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1.4rem }
 
 @media (min-width: 56em) {
-	main { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap) }
+	main, section { display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap) }
 	main > * { grid-column: 2; min-width: 0 }
-	main > h1 { grid-column: 1 / -1 }
-	main > h2 { grid-column: 1 }
+	main > h1, section { grid-column: 1 / -1 }
+	section > div { min-width: 0 }
+	/* Headings stay in view while their section scrolls past */
+	section > h2 { position: sticky; top: 1.4rem; align-self: start }
 }
 
 /* Type */
 h1, h2, h3, h4, h5, h6 { font-size: 1em; font-weight: 600; line-height: 1.3; margin: 2em 0 .5em; text-wrap: balance }
 h1 { font-size: clamp(2.3rem, 4.4vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; max-width: 14em; margin: 1.1em 0 }
 p, ul, ol, pre, blockquote, form { margin: 0 0 1.1em }
-main > h2 { font-size: 1.45em; line-height: 1.2; letter-spacing: -.015em; margin: 3.5rem 0 .6rem }
-main > h3 { font-size: 1.1em }
-
-@media (min-width: 56em) {
-	main > h2 { font-size: 1em; line-height: 1.55; letter-spacing: 0 }
-	main > h2 + * { margin-top: 3.5rem }
-}
+h1 span { color: var(--soft) }
+h2 { font-size: 1.45em; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .8rem }
+@media (min-width: 56em) { h2 { font-size: 1em; line-height: 1.55; letter-spacing: 0 } }
+h3 { font-size: 1.1em }
+section > div > :first-child { margin-top: 0 }
+[id^=date-] { font-size: 2.3rem; font-weight: 700; line-height: 1; letter-spacing: -.04em }
+.lead { font-size: 1.45em; line-height: 1.35; letter-spacing: -.015em; text-wrap: pretty }
 ul, ol { padding-left: 1.1em }
 li { margin-bottom: .35em }
+time { font-variant-numeric: tabular-nums; white-space: nowrap }
 .micro, footer, time, blockquote p + p:last-child { color: var(--soft) }
 .micro, footer { font-size: .85em }
 
 a { color: inherit; text-decoration: underline var(--accent) .1em; text-underline-offset: .18em }
 a:hover { color: var(--accent) }
+::selection { background: var(--accent); color: var(--bg) }
 :focus-visible { outline: 2px solid; outline-offset: 3px }
 
 blockquote { margin: 0 0 2.2em }
@@ -64,17 +76,18 @@ code { font-size: .85em }
 pre { overflow-x: auto; border: 1px solid var(--line); padding: 1.2em }
 img { display: block; max-width: 100%; height: auto }
 iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0 }
-hr { border: 0; border-top: 1px solid var(--line); width: 100% }
+hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin-left: 0 }
 
 /* Navigation and lists */
 nav, .tags { display: flex; flex-wrap: wrap; gap: .3em 1.3em }
-nav a, .posts a, .tags a { text-decoration: none }
-nav a:hover, .posts a:hover, .tags a:hover, [aria-current] { text-decoration: underline var(--accent) .1em }
-header a:first-child { flex: 1 0 9em; font-weight: 600 }
-@media (max-width: 26em) { header a:first-child { flex-basis: 100% } }
+nav a, .posts a, .tags a { color: inherit; text-decoration: none; background: linear-gradient(var(--accent) 0 0) 0 100% / 0 .1em no-repeat; transition: background-size .3s }
+nav a:hover, .posts a:hover, .tags a:hover, [aria-current] { background-size: 100% .1em }
+header a:first-child { margin-right: auto; font-weight: 600 }
+@media (max-width: 26em) { header a:first-child { margin-right: 60% } }
 
 .posts { list-style: none; padding: 0; width: 100% }
-.posts li { display: flex; justify-content: space-between; gap: 1.5em }
+.posts li { display: flex; justify-content: space-between; gap: 1.5em; margin: 0; padding-bottom: .36em; transition: opacity .2s }
+@media (hover: hover) { .posts:has(a:hover) li:not(:hover) { opacity: .4 } }
 
 /* Recipe steps */
 .recipe { overflow-x: auto; max-width: none }
