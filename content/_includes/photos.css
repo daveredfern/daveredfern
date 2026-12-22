@@ -1,7 +1,6 @@
 .photo {
+	position: relative;
 	height: 100vh;
-	/*position: sticky;
-	top: 0;*/
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -10,7 +9,20 @@
 }
 
 .photo img {
+	position: relative;
 	max-width: 85%;
 	max-height: 85%;
 	box-shadow: 0 0 1em rgba(0,0,0,0.1);
+}
+
+/* A tiny blurred copy of the photo, stretched to fill the screen behind it */
+.photo .backdrop {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+	box-shadow: none;
 }
