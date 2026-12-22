@@ -3,9 +3,30 @@ title: "Carbonara"
 excerpt: "A vegan twist on the classic Italian spaghetti dish."
 tags: [Vegan, Recipe, Food]
 date: "2019-03-03"
+steps:
+  Mix well, then add pepper to taste:
+    - Add the sauce 1–2 minutes before the pasta is ready:
+        - Brown over a medium heat, 5–10 minutes:
+            - Splash of oil
+            - Finely chop:
+                - 1/2 red onion
+                - Mushrooms
+        - Blend until smooth:
+            - 100ml oat milk
+            - 1 lemon
+            - 1/2 tsp pepper
+            - Salt
+            - 2 tbsp nutritional yeast
+            - 3 garlic cloves, crushed
+    - Cook, following the pack:
+        - 2 x spaghetti
 ---
 
 Before turning vegan, Carbonara was one of my favorite dishes. Here’s a vegan twist on this classic, traditional Italian dish.
+
+## At a glance
+
+{{ page.steps | recipe }}
 
 ## Ingredients
 

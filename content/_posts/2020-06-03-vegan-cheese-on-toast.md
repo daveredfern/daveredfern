@@ -3,6 +3,24 @@ title: "Vegan cheese on toast"
 excerpt: "You won’t believe this isn’t the real thing. Trust me."
 tags: [Vegan, Recipe, Food]
 date: "2020-06-03"
+steps:
+  Grill until it bubbles and crisps:
+    - Spread on the toast and sprinkle:
+        - Stir until the cheese melts:
+            - Whisk in, a little at a time, to a thick paste:
+                - Whisk in:
+                    - Melt, medium heat:
+                        - 10g vegan butter
+                    - 10g plain flour
+                - 50ml plant milk
+            - 1 tbsp nutritional yeast
+            - 1 tsp mustard
+            - Pinch of nutmeg
+            - Pinch of salt and pepper
+            - 40g grated vegan cheese
+        - Toast:
+            - Bread
+        - Sprinkle of paprika (optional)
 ---
 
 You won’t believe this isn’t the real thing. Trust me. I wished I could take full credit for the recipe but this is an adaption of one that was sent to me. I don’t know who first came up with it but if you do, let me know!
@@ -12,6 +30,10 @@ I’ve found replacing cheese to be one of the hardest things about going vegan.
 Anyway, back to cheese on toast, this has to be the closest tasting cheese I’ve tried so far.
 
 Makes one portion of cheese on toast.
+
+## At a glance
+
+{{ page.steps | recipe }}
 
 ## Ingredients
 

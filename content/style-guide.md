@@ -14,13 +14,11 @@ My [inspiration page](/inspiration/) includes links and resources that have help
 
 ## Typography
 
-I use [Source Serif Pro](https://github.com/adobe-fonts/source-serif-pro) by Adobe Fonts. I locally host the font because it’s faster than Google Fonts and Google Fonts doesn’t contain the italic versions. The fallback is the standard serif used by browsers.
+I use [Familjen Grotesk](https://fonts.google.com/specimen/Familjen+Grotesk), locally hosted as a single variable font file. The fallback is the system font.
 
 ## Colors
 
-<ul>
-    <li style="color: var(--primary-color)"><strong>Blue</strong> in light mode and <strong>pink</strong> in dark mode.</li>
-</ul>
+Black on white, and the reverse in dark mode. Gray is for secondary text, and teal is for link underlines.
 
 ## Headings
 
@@ -92,57 +90,9 @@ There is also styling available for <code>inline code</code>.
 
 <a href="#" class="button">This is a button</a>
 
-## Inline list
-
-This <code>.inline-list</code> is primarily used for navigation on the website.
-
-<ul class="inline-list">
-    <li><a href="#">This</a></li>
-    <li><a href="#">is</a></li>
-    <li><a href="#">an</a></li>
-    <li><a href="#">inline</a></li>
-    <li><a href="#">list</a></li>
-</ul>
-
-## Search chip
-
-<a href="#" class="search-chip">Search chip</a>
-
-A search chip indicates that the content can be filtered by a category. These are primarily used on the <a href="/blog/">blog</a> pages.
-
-Use the <code>.search-chip</code> class on any link.
-
-If you’re filtering content on the same page, you can add the <code>.is-active</code> class to indicate the search chip is active.
-
-## Media embed
-
-A <code>.media-embed</code> forces an element to maintain a ratio of 16:9. It’s primarily used for embedding iFrame content such as YouTube where, by default, they don’t resize responsively.
-
-<div class="media-embed"><div class="media-embed__body"><iframe width="560" height="315" src="https://www.youtube.com/embed/2XX14tfsk4c" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
-
-To make the ratio 4:3, add a modifying class of <code>.media-embed--43</code> to it.
-
-## Media object
-
-An `.media-object` is a two column layout which is designed to have some media on the left and some copy on the right. I primarily use it at the bottom of each page to introduce myself.
-
-<div class="media-object">
-    <div class="media-object__media">
-        <img src="/assets/images/profile.jpg" alt="A photo of Dave Redfern" class="round" />
-    </div>
-    <div class="media-object__body">
-        <p><strong>Hi. I’m Dave Redfern.</strong> I work with some of the world’s most sophisticated companies, helping to design and develop user-centered experiences that deliver measurable returns. <a href="/about/">Read more about me</a>.</p>
-    </div>
-</div>
-
 ## Utilities
 
-<p class="lead">Use the <code>.lead</code> class to increase the size of an element.</p>
+
 
 <p class="micro">Use the <code>.micro</code> class to decrease the size of an element.</p>
 
-## Layout
-
-<p>Use the <code>.spacing</code> class to add large space to the top and bottom of the element.</p>
-
-<p>Use the <code>.no-spacing</code> class to remove the top and bottom margin from ana element.</p>

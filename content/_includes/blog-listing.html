@@ -1,14 +1,8 @@
-<h2 id="all-articles">All articles</h2>
-
-{% assign post_date = false %}
-{% for post in site.posts %}
-    {% assign this_date = post.date | date: "%Y" %}
-    {% if post_date != this_date  %}
-        </ul>
-        <h3 id="date-{{ this_date }}">{{ this_date }}</h3>
-        <ul>
-    {% endif %}
-    {% include blog-article.html %}
-    {% assign post_date = post.date | date: "%Y" %}
-{% endfor %}
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2 id="date-{{ year.name }}">{{ year.name }}</h2>
+<ul class="posts">
+  {% for post in year.items %}<li><a href="{{ post.url }}">{{ post.title }}</a></li>
+  {% endfor %}
 </ul>
+{% endfor %}

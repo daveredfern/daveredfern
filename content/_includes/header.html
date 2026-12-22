@@ -1,11 +1,6 @@
-<header class="header container" role="banner">
+<header>
   <nav>
-    <ul class="inline-list">
-      {% for item in site.data.nav.header %}
-        <li><a href="{{ item.link }}" {% if page.url == item.link %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
-      {% endfor %}
-    </ul>
+    {% for item in site.data.nav.header %}<a href="{{ item.link }}"{% if page.url == item.link %} aria-current="page"{% endif %}>{{ item.name }}</a>
+    {% endfor %}
   </nav>
 </header>
-
-<hr class="no-spacing" />
