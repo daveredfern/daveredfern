@@ -11,7 +11,7 @@ During this time I’ve worked on nearly all aspects of creating a successful we
 
 Most recently, I helped develop [Enhanced GEO](https://conversion-rate-experts.com/enhanced-geo/), a new service that gets businesses chosen by AI, not just mentioned.
 
-![A photo of Dave Redfern](/assets/images/archive/2016/08/IMG_0172-1024x686.jpg)
+![A photo of Dave Redfern](/assets/images/archive/2016/08/IMG_0172-1024x686.webp)
 
 I am a keen photographer. My photos have been [viewed over 15 million times](https://unsplash.com/daveredfern) and used by Adobe, Squarespace, Trello and Wix.
 
@@ -39,7 +39,7 @@ I am a keen photographer. My photos have been [viewed over 15 million times](htt
 
 While looking through old photos I found this one of me using a computer and had to include it on this page!
 
-![A photo of baby Dave using a computer](/assets/images/baby-dave-on-a-computer.jpg)
+![A photo of baby Dave using a computer](/assets/images/baby-dave-on-a-computer.webp)
 
 ## About this website
 

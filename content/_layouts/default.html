@@ -24,8 +24,7 @@ layout: compress
   {% comment %} Title {% endcomment %}
   <title>{{ page_title }} - {{ site.title }}</title>
 
-  {% comment %} Preconnect for assets {% endcomment %}
-  <link rel="preconnect" href="https://daveredfern.com" crossorigin>
+  {% comment %} Load the font early {% endcomment %}
   <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 
   {% comment %} Favicon {% endcomment %}
@@ -36,7 +35,8 @@ layout: compress
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-status-bar" content="#000000">
 	<meta name="msapplication-TileColor" content="#000000">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 
   {% comment %} Misc meta information {% endcomment %}
   <meta itemprop="description" name="description" content="{% if page.url == "/" %}{{ site.description | truncate: 150  }}{% else %}{{ page.content | markdownify | strip_html | truncate: 150 }}{% endif %}" />
@@ -70,12 +70,14 @@ layout: compress
       {% include styles.css %}
   </style>
 
+  <script>{% include transition.js %}</script>
+
 </head>
 <body>
 
   {% include header.html %}
 
-  <main>
+  {% capture main %}
     {% if page.type == 'tag' %}
 
       <h1>Content in “{{ page.title }}”</h1>
@@ -139,6 +141,10 @@ layout: compress
     {% if page.hide_references != true %}
       {% include references.html %}
     {% endif %}
+  {% endcapture %}
+
+  <main>
+    {{ main | sections }}
 
     {% if page.hide_about != true %}
       {% include about.html %}
@@ -148,7 +154,7 @@ layout: compress
 
   {% include footer.html %}
 
-  {% comment %} Instant pages {% endcomment %}
+  {% comment %} Offline support {% endcomment %}
   <script defer>
     /* ServiceWorker is a progressive technology. Ignore unsupported browsers */
     if(
@@ -158,7 +164,8 @@ layout: compress
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="/assets/js/instantpage.js" type="module" defer></script>
+  {% comment %} Load the next page when a link is hovered {% endcomment %}
+  <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 
 </body>
 </html>

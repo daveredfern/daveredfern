@@ -20,8 +20,7 @@
   <!-- Title -->
   <title>{{ page_title }} - {{ site.title }}</title>
 
-  {% comment %} Preconnect for assets {% endcomment %}
-  <link rel="preconnect" href="https://daveredfern.com" crossorigin>
+  {% comment %} Load the font early {% endcomment %}
   <link rel="preload" href="/assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Favicon -->
@@ -32,7 +31,8 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-status-bar" content="#000000">
 	<meta name="msapplication-TileColor" content="#000000">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 
   <!-- Misc meta information -->
   <meta itemprop="description" name="description" content="{% if page.url == "/" %}{{ site.description | truncate: 150  }}{% else %}{{ page.content | strip_html | truncate: 150 }}{% endif %}" />
@@ -67,6 +67,8 @@
       {% include photos.css %}
   </style>
 
+  <script>{% include transition.js %}</script>
+
 </head>
 <body>
 
@@ -87,8 +89,9 @@
 
   <div class="photos" id="photos">
     {% for photo in site.data.photos %}
-      <div class="photo" tabindex="-1" style="background-image: url(//res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_20,e_blur:800/photos/{{ photo.url }})">
-        <img data-src="//res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_1000/photos/{{ photo.url }}" alt="{{ photo.name }}" title="{{ photo.name }}"  class="lazyload">
+      <div class="photo">
+        <img class="backdrop" src="https://res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_20,e_blur:800/photos/{{ photo.url }}" alt="" loading="lazy">
+        <img src="https://res.cloudinary.com/daveredfern/image/upload/f_auto,q_auto,w_1000/photos/{{ photo.url }}" alt="{{ photo.name }}" title="{{ photo.name }}" loading="lazy">
       </div>
     {% endfor %}
   </div>
@@ -100,10 +103,7 @@
   {% include footer.html %}
 
 
-  <!-- Instant pages -->
-  <script defer>
-    {% include lazysizes.js %}
-  </script>
+  <!-- Offline support -->
   <script>
     /* ServiceWorker is a progressive technology. Ignore unsupported browsers */
     if(
@@ -113,7 +113,8 @@
       navigator.serviceWorker.register('/sw.js');
     }
   </script>
-  <script src="/assets/js/instantpage.js" type="module" defer></script>
+  <!-- Load the next page when a link is hovered -->
+  <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 
 </body>
 </html>
