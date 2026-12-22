@@ -21,6 +21,9 @@ group :jekyll_plugins do
   gem "jekyll-archives"
 end
 
+# Liquid needs bigdecimal, which Ruby stopped bundling in 3.4.
+gem "bigdecimal"
+
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
 install_if -> { RUBY_PLATFORM =~ %r!mingw|mswin|java! } do
