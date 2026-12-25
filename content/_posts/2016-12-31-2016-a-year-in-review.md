@@ -28,9 +28,9 @@ As part of the inline block community, Marc Jenkins organised the [30 day writin
 
 This has been a year of ups and down for writing (more on the down later). The first part of the year was particularly successful. Here are some posts I am particularly proud of:
 
-- [Speed is design](/2016/speed-is-design/)
-- [Achieving 100/100 on Google Page Insights using WordPress](/2016/achieving-100-on-google-page-insights-using-wordpress/)
-- [Getting the most out of Sass using arrays, functions and loops](/2016/getting-sass-using-arrays-functions-loops/)
+- [Speed is design](/speed-is-design/)
+- [Achieving 100/100 on Google Page Insights using WordPress](/achieving-100-on-google-page-insights-using-wordpress/)
+- [Getting the most out of Sass using arrays, functions and loops](/getting-sass-using-arrays-functions-loops/)
 - [Why you should be using pattern libraries](http://www.webdesignerdepot.com/2016/12/why-you-should-be-using-pattern-libraries/)
 - [What is Browser Support?](https://www.iweb.co.uk/2016/11/what-is-browser-support/)
 - [Inclusive Web Design – Why Our Websites Should Be More Accessible](https://www.iweb.co.uk/2016/10/inclusive-design-why-our-websites-should-more-accessible/)
@@ -53,7 +53,7 @@ Parts I am particularly proud of include the [responsive typography](https://git
 
 ### Film photography
 
-This was the first year I dabbled with film photography. You can see some of my photos in my [photography section](https://www.daveredfern.com/photography). I use my dad’s Olympus OM10. I’ve always had a keen interest in photography but struggled in post production with photos often sitting on my hard drive, never to see that light of day. It’s never been through lack of skill but more through lack of energy to work on computers in my spare time. I love the look of film photography straight out the box so I can focus on the part I enjoy – going out and taking photos.
+This was the first year I dabbled with film photography. You can see some of my photos in my [photography section](/photos/). I use my dad’s Olympus OM10. I’ve always had a keen interest in photography but struggled in post production with photos often sitting on my hard drive, never to see that light of day. It’s never been through lack of skill but more through lack of energy to work on computers in my spare time. I love the look of film photography straight out the box so I can focus on the part I enjoy – going out and taking photos.
 
 ### Design processes at work
 

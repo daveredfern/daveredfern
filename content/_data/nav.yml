@@ -13,7 +13,7 @@ footer:
   - name: I love feedback
     link: /feedback/
   - name: RSS feed
-    link: /feed/
+    link: /feed.xml
   - name: Search
     link: /search/
   - name: Sustainability
